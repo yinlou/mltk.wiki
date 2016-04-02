@@ -2,9 +2,9 @@
 * [Datasets](#datasets)
   * [Format](#format)
   * [Dataset I/O](#dataset-io)
-* [Models](#model)
-  * [Classifiers](#classifier)
-  * [Regressors](#regressor)
+* [Models](#models)
+  * [Classifiers](#classifiers)
+  * [Regressors](#regressors)
   * [Predictor I/O](#predictor-io)
 
 # Datasets
