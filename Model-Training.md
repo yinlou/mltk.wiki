@@ -32,7 +32,7 @@ learner.setMaxNumIters(100);
 GLM glm = learner.build(trainSet);
 ```
 
-It is recommended to use `build` method to train the model since it is the most flexible method and other meta learning algorithms such as `BaggedEnsembleLearner` will call this method to build models. Some learning algorithms will have other public methods for training to avoid pre-set all parameters. For example, the following code does the same thing:
+It is recommended to use `build` method to train the model since it is the most flexible method and other meta learning algorithms such as `BaggedEnsembleLearner` will call this method to build models. Some learning algorithms will have other public methods for training to avoid pre-setting all parameters. For example, the following code does the same thing:
 
 ```java
 LassoLearner learner = new LassoLearner();
