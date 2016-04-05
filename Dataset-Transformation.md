@@ -1,170 +1,86 @@
-# Generalized Linear Models
+# Contents
+* [Discretization](#discretization)
+* [Splitting](#splitting)
 
-MLTK currently supports the following regularization for generalized linear models (GLMs):
-* [Ridge](#ridge)
-* [Lasso](#lasso)
-* [Elastic Net](#elastic-net)
-* [Group Lasso](#group-lasso)
+# Discretization
 
-Response distribution family can be specified by `setFamily` method for all learners in `mltk.predictor.glm` package. MLTK supports normal and binomial family so far. Each distribution family will use its default link function. 
+## Discretization from Command Line
 
-# Ridge
+To launch the discretizer, use the following command:
 
-Train a L2-regularized GLM by specifying task.
-
-```java
-RidgeLearner learner = new RidgeLearner();
-learner.setTask(Task.REGRESSION);
-learner.setLambda(0.01);
-learner.setMaxNumIters(1000);
-
-GLM glm = learner.build(trainSet);
+```
+$ java mltk.core.process.Discretizer
 ```
 
-Train a L2-regularized GLM by specifying family.
+It should output a message like this:
 
-```java
-RidgeLearner learner = new RidgeLearner();
-learner.setLambda(0.01);
-learner.setMaxNumIters(1000);
-
-GLM glm = learner.build(trainSet, Family.GAUSSIAN);
+```
+Usage: mltk.core.processor.Discretizer
+-i	input dataset path
+-o	output dataset path
+[-r]	attribute file path
+[-t]	training file path
+[-d]	discretized attribute file path
+[-m]	output attribute file path
+[-n]	maximum num of bins (default: 256)
 ```
 
-Train a L2-regularized GLM by specific method.
+This class has two functionalities. The first one is to learn a discretization and to create a discretized attribute file. The second one is to use the new attribute file (containing discretization information) to discretize new datasets.
 
-```java
-RidgeLearner learner = new RidgeLearner();
-GLM glm = learner.buildGaussianRegressor(trainSet, 1000, 0.01);
+### Learning Discretization
+
+```
+$ java mltk.core.process.Discretizer -r <attr file> -t <training data> -m <output attribute file> -i <input dataset> -o <discretized output dataset>
 ```
 
-Train L2-regularized GLMs by specifying lambdas.
+This command loads training data and discretizes all continuous features into 256 bins (default value). It generates a new attribute file specified by `-m` argument. It also takes an input dataset, discretizes it and saves the new discretized dataset to disk.
 
-```java
-double[] lambdas = {0.001, 0.01, 0.1};
-RidgeLearner learner = new RidgeLearner();
-GLM[] glms = learner.buildGaussianRegressors(trainSet, 100, lambdas);
+### Applying Discretization
+
+```
+$ java mltk.core.process.Discretizer -r <attr file> -i <input dataset> -m <discretized attribute file> -o <discretized output dataset>
 ```
 
-# Lasso
+This command loads the input dataset, applies the discretization specified by `-m` argument, and saves the new discretized dataset to disk.
 
-Train a L1-regularized GLM by specifying task.
-
-```java
-LassoLearner learner = new LassoLearner();
-learner.setTask(Task.REGRESSION);
-learner.setLambda(0.01);
-learner.setMaxNumIters(1000);
-
-GLM glm = learner.build(trainSet);
-```
-
-Train a L1-regularized GLM by specifying family.
+## Discretization in Java Code
 
 ```java
-LassoLearner learner = new LassoLearner();
-learner.setLambda(0.01);
-learner.setMaxNumIters(1000);
-
-GLM glm = learner.build(trainSet, Family.GAUSSIAN);
+List<Attribute> attributes = instances.getAttributes();
+for (int j = 0; j < instances.dimension(); j++) {
+    if (attributes.get(j).getType() == Type.NUMERIC) {
+        Discretizer.discretize(instances, j, 256);
+    }
+}
 ```
 
-Train a L1-regularized GLM by specific method.
+It discretizes all numeric attributes into 256 bins. The corresponding attribute objects are updated.
 
-```java
-LassoLearner learner = new LassoLearner();
-GLM glm = learner.buildGaussianRegressor(trainSet, 1000, 0.01);
+# Splitting
+
+To launch the splitter, use the following command:
+
+```
+$ java mltk.core.processor.InstancesSplitter
 ```
 
-Train L1-regularized GLMs by specifying number of lambdas and minimum lambda ratio. This method starts with the largest lambda that sets all weights to zero and gradually decreases the lambda. The minimum lambda is minimum lambda ratio * max lambda.
+It should output a message like this:
 
-```java
-RidgeLearner learner = new RidgeLearner();
-GLM[] glms = learner.buildGaussianRegressors(trainSet, 100, 10, 1e-6);
+```
+Usage: mltk.core.processor.InstancesSplitter
+-i	input dataset path
+-o	output directory path
+[-r]	attribute file path
+[-m]	splitting mode:parameter. Splitting mode can be split (s) and cross validation (c) (default: c:5)
+[-s]	seed of the random number generator (default: 0)
 ```
 
-# Elastic Net
+There are two modes in `InstancesSplitter`: split (s) and cross validation (c). The output is under a directory specified by `-o` argument. If the directory does not exist, a new one will be created.
 
-Train a elastic-net regularized GLM by specifying task. The regularization parameter on L1 penalty term is l1 ratio * lambda and the regularization parameter on L2 penalty term is (1 - l1 ratio) * lambda.
+### Split
 
-```java
-ElasticNetLearner learner = new ElasticNetLearner();
-learner.setTask(Task.REGRESSION);
-learner.setLambda(0.01);
-learner.setL1Ratio(0.1);
-learner.setMaxNumIters(1000);
+In this mode, the dataset is split into two parts; training set and validation set. The `parameter` followed by `s` will determine the portion of points in training set. For example, `-m s:0.8` means 80% of the points are in training set and 20% of the points are in validation set.
 
-GLM glm = learner.build(trainSet);
-```
+### Cross validation
 
-Train a elastic-net regularized GLM by specifying family.
-
-```java
-ElasticNetLearner learner = new ElasticNetLearner();
-learner.setLambda(0.01);
-learner.setL1Ratio(0.1);
-learner.setMaxNumIters(1000);
-
-GLM glm = learner.build(trainSet, Family.GAUSSIAN);
-```
-
-Train a elastic-net regularized GLM by specific method.
-
-```java
-ElasticNetLearner learner = new ElasticNetLearner();
-GLM glm = learner.buildGaussianRegressor(trainSet, 1000, 0.01, 0.1);
-```
-
-Train elastic-net regularized GLMs by specifying number of lambdas and minimum lambda ratio. This method starts with the largest lambda that sets all weights to zero and gradually decreases the lambda. The minimum lambda is minimum lambda ratio * max lambda.
-
-```java
-ElasticNetLearner learner = new ElasticNetLearner();
-GLM[] glms = learner.buildGaussianRegressors(trainSet, 100, 10, 1e-6, 0.1);
-```
-
-# Group Lasso
-
-Assume we have prepared the following groups of features.
-
-```java
-List<int[]> groups = new ArrayList<>();
-groups.add(new int[] {0, 1, 2});
-groups.add(new int[] {3, 4});
-```
-
-Train a group lasso model by specifying task.
-
-```java
-GroupLassoLearner learner = new GroupLassoLearner();
-learner.setTask(Task.REGRESSION);
-learner.setLambda(0.01);
-learner.setGroups(groups);
-learner.setMaxNumIters(1000);
-
-GLM glm = learner.build(trainSet);
-```
-
-Train a group lasso model by specifying family.
-
-```java
-GroupLassoLearner learner = new GroupLassoLearner();
-learner.setLambda(0.01);
-learner.setGroups(groups);
-learner.setMaxNumIters(1000);
-
-GLM glm = learner.build(trainSet, Family.GAUSSIAN);
-```
-
-Train a group lasso model by specific method.
-
-```java
-GroupLassoLearner learner = new GroupLassoLearner();
-GLM glm = learner.buildGaussianRegressor(trainSet, groups, 1000, 0.01);
-```
-
-Train group lasso models by specifying number of lambdas and minimum lambda ratio. This method starts with the largest lambda that sets all weights to zero and gradually decreases the lambda. The minimum lambda is minimum lambda ratio * max lambda.
-
-```java
-GroupLassoLearner learner = new GroupLassoLearner();
-GLM[] glms = learner.buildGaussianRegressors(trainSet, groups, 100, 10, 1e-6);
-```
+In this mode, the dataset is split into k folds. Each fold contains a training set, a test set and an optional validation set. For example, `-m c:5` will create 5 directories (cv.0, ..., cv.4) under the output directory. Each fold will contain a training set and a test set. 1/k of the points are in test set and the rest are in training set. In this case, 20% of the points are in the test set and 80% of the points are in the training set. All test sets are disjoint and the union of them will be the whole dataset. `-m c:5:0.8` creates an additional validation set for each fold; 20% of the points will be in test set, 16% of the points will be in validation set, and 64% of the points will be in training set.
