@@ -6,4 +6,5 @@
 * [[Dataset Transformation]]
 * [[Model Training]]
     * [[Generalized Linear Models]]
+    * [[Tree Ensembles]]
 * [[Model Selection and Evaluation]]
