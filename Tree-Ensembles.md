@@ -10,17 +10,21 @@ MLTK supports the following boosting algorithms:
 * [Least-absolute-deviation Regression](#least-absolute-deviation-regression) (`mltk.predictor.tree.ensemble.brt.LADBoostLearner`)
 * [Logit Boost](#logit-boost) (`mltk.predictor.tree.ensemble.brt.LogitBoostLearner`)
 
-The output for all learners under `mltk.predictor.tree.ensemble.brt` will produce a `BRT` object (boosted regression tree). The default tree learner for most boosted tree ensemble learners is `mltk.predictor.tree.RegressionTreeLearner`. 
+The output for all learners under `mltk.predictor.tree.ensemble.brt` will produce a `BRT` object (boosted regression tree). The default tree learner for most boosted tree ensemble learners is `mltk.predictor.tree.RegressionTreeLearner`. For `LogitBoostLearner`, robust tree learner is required. The base learner is independent of the boosting framework and therefore it is flexible to configure different boosting algorithms.
 
 ## Least-squares Regression
 
 `LSBoostLearner` only works on regression problems. The following code trains a `BRT` object using standard method.
 
 ```java
+RegressionTreeLearner rtLearner = new RegressionTreeLearner();
+rtLearner.setConstructionMode(Mode.NUM_LEAVES_LIMITED);
+rtLearner.setMaxNumLeaves(30);
+
 LSBoostLearner learner = new LSBoostLearner();
 learner.setLearningRate(0.01);
 learner.setMaxNumIters(1000);
-learner.setMaxNumLeaves(30);
+learner.setTreeLearner(rtLearner);
 
 BRT brt = learner.build(trainSet);
 ```
@@ -28,10 +32,29 @@ BRT brt = learner.build(trainSet);
 This code trains a `BRT` object using a specific method.
 
 ```java
+RegressionTreeLearner rtLearner = new RegressionTreeLearner();
+rtLearner.setConstructionMode(Mode.NUM_LEAVES_LIMITED);
+rtLearner.setMaxNumLeaves(30);
+
 LSBoostLearner learner = new LSBoostLearner();
 learner.setLearningRate(0.01);
+learner.setTreeLearner(rtLearner);
 
-BRT brt = learner.buildRegressor(trainSet, 1000, 30);
+BRT brt = learner.buildRegressor(trainSet, 1000);
+```
+
+It is possible to use root mean squared error (RMSE) as the metric to select the best model on a validation set.
+
+```java
+RegressionTreeLearner rtLearner = new RegressionTreeLearner();
+rtLearner.setConstructionMode(Mode.NUM_LEAVES_LIMITED);
+rtLearner.setMaxNumLeaves(30);
+
+LSBoostLearner learner = new LSBoostLearner();
+learner.setLearningRate(0.01);
+learner.setTreeLearner(rtLearner);
+
+BRT brt = learner.buildBinaryClassifier(trainSet, validSet, 1000, new RMSE());
 ```
 
 ## Least-absolute-deviation Regression
@@ -39,10 +62,14 @@ BRT brt = learner.buildRegressor(trainSet, 1000, 30);
 `LADBoostLearner` only works on regression problems. The following code trains a `BRT` object using standard method.
 
 ```java
+RegressionTreeLearner rtLearner = new RegressionTreeLearner();
+rtLearner.setConstructionMode(Mode.NUM_LEAVES_LIMITED);
+rtLearner.setMaxNumLeaves(30);
+
 LADBoostLearner learner = new LADBoostLearner();
 learner.setLearningRate(0.01);
 learner.setMaxNumIters(1000);
-learner.setMaxNumLeaves(30);
+learner.setTreeLearner(rtLearner);
 
 BRT brt = learner.build(trainSet);
 ```
@@ -50,10 +77,28 @@ BRT brt = learner.build(trainSet);
 This code trains a `BRT` object using a specific method.
 
 ```java
+RegressionTreeLearner rtLearner = new RegressionTreeLearner();
+rtLearner.setConstructionMode(Mode.NUM_LEAVES_LIMITED);
+rtLearner.setMaxNumLeaves(30);
+
 LADBoostLearner learner = new LADBoostLearner();
 learner.setLearningRate(0.01);
 
-BRT brt = learner.buildRegressor(trainSet, 1000, 30);
+BRT brt = learner.buildRegressor(trainSet, 1000);
+```
+
+It is possible to use least absolute error (LAE) as the metric to select the best model on a validation set.
+
+```java
+RegressionTreeLearner rtLearner = new RegressionTreeLearner();
+rtLearner.setConstructionMode(Mode.NUM_LEAVES_LIMITED);
+rtLearner.setMaxNumLeaves(30);
+
+LADBoostLearner learner = new LADBoostLearner();
+learner.setLearningRate(0.01);
+learner.setTreeLearner(rtLearner);
+
+BRT brt = learner.buildBinaryClassifier(trainSet, validSet, 1000, new LAE());
 ```
 
 ## Logit Boost
