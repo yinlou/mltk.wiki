@@ -27,7 +27,7 @@ There are two types of binned attributes. One is specified using the number of b
 f1: cont
 f2: {a, b, c}
 f3: binned (256) 
-f4: binned (3;[1, 5, 6];[0.5, 2.5, 3])
+f4: binned (3;[1, 5, 6];[0.5, 2.5, 5.5])
 label: cont (target) 
 ```
 
