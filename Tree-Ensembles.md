@@ -52,9 +52,10 @@ rtLearner.setMaxNumLeaves(30);
 
 LSBoostLearner learner = new LSBoostLearner();
 learner.setLearningRate(0.01);
+learner.setMetric(new RMSE());
 learner.setTreeLearner(rtLearner);
 
-BRT brt = learner.buildBinaryClassifier(trainSet, validSet, 1000, new RMSE());
+BRT brt = learner.buildBinaryClassifier(trainSet, validSet, 1000);
 ```
 
 ## Least-absolute-deviation Regression
@@ -87,7 +88,7 @@ learner.setLearningRate(0.01);
 BRT brt = learner.buildRegressor(trainSet, 1000);
 ```
 
-It is possible to use least absolute error (LAE) as the metric to select the best model on a validation set.
+It is possible to use mean absolute error (MAE) as the metric to select the best model on a validation set.
 
 ```java
 RegressionTreeLearner rtLearner = new RegressionTreeLearner();
@@ -96,9 +97,10 @@ rtLearner.setMaxNumLeaves(30);
 
 LADBoostLearner learner = new LADBoostLearner();
 learner.setLearningRate(0.01);
+learner.setMetric(new MAE());
 learner.setTreeLearner(rtLearner);
 
-BRT brt = learner.buildBinaryClassifier(trainSet, validSet, 1000, new LAE());
+BRT brt = learner.buildBinaryClassifier(trainSet, validSet, 1000);
 ```
 
 ## Logit Boost
@@ -141,7 +143,10 @@ rtLearner.setMaxNumLeaves(30);
 
 LogitBoostLearner learner = new LogitBoostLearner();
 learner.setLearningRate(0.01);
+learner.setMetric(new AUC());
 learner.setTreeLearner(rtLearner);
 
-BRT brt = learner.buildBinaryClassifier(trainSet, validSet, 1000, new AUC());
+BRT brt = learner.buildBinaryClassifier(trainSet, validSet, 1000);
 ```
+
+Currently for multi-class LogitBoost we only support mis-classification rate as metric.
