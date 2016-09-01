@@ -25,10 +25,10 @@ Usage: mltk.predictor.evaluation.Evaluator
 -d	data set path
 -m	model path
 [-r]	attribute file path
-[-e]	AUC (a), Error (c), RMSE (r) (default: r)
+[-e]	AUC (a), Error (c), Logistic Loss (l), MAE(m), RMSE (r) (default: r)
 ```
 
-Currently MLTK supports area-under-curve (AUC), classification error (Error) and root-mean-squared error (RMSE).
+Currently MLTK supports area-under-curve (AUC), classification error (Error), logistic loss (Logistic Loss), mean absolute error (MAE) and root-mean-squared error (RMSE).
 
 ## Evaluating Models in Java Code
 
