@@ -28,7 +28,9 @@ Usage: mltk.predictor.evaluation.Evaluator
 [-e]	AUC (a), Error (c), Logistic Loss (l), MAE(m), RMSE (r) (default: r)
 ```
 
-Currently MLTK supports area-under-curve (AUC), classification error (Error), logistic loss (Logistic Loss), mean absolute error (MAE) and root-mean-squared error (RMSE).
+Currently MLTK supports area-under-curve (AUC), classification error (Error), logistic loss (Logistic Loss), log loss (Log Loss), mean absolute error (MAE) and root-mean-squared error (RMSE).
+
+Some learners support customized metric, such as `LogitBoostLearner`. In command line, `-e AUC` will use AUC as metric while `-e LogLoss:true` will use log loss as metric. Note `:` is used to separate parameters; the first part is the metric name and followed by `:` is optional parameters. Here `LogLoss:true` will use the raw score to compute log loss (default is to use probability to compute log loss).
 
 ## Evaluating Models in Java Code
 
