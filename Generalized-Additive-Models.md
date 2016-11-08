@@ -13,7 +13,7 @@ learner.setLearningRate(0.01);
 learner.setTask(Task.REGRESSION);
 learner.setMetric(new RMSE());
 
-GAM = learner.build(trainSet);
+GAM gam = learner.build(trainSet);
 ```
 
 # GA<sup>2</sup>M
