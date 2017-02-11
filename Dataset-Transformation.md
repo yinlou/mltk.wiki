@@ -38,7 +38,7 @@ This command loads training data and discretizes all continuous features into 25
 ### Applying Discretization
 
 ```
-$ java mltk.core.process.Discretizer -r <attr file> -i <input dataset> -m <discretized attribute file> -o <discretized output dataset>
+$ java mltk.core.process.Discretizer -r <attr file> -i <input dataset> -d <discretized attribute file> -o <discretized output dataset>
 ```
 
 This command loads the input dataset, applies the discretization specified by `-m` argument, and saves the new discretized dataset to disk.
@@ -72,14 +72,15 @@ Usage: mltk.core.processor.InstancesSplitter
 -o	output directory path
 [-r]	attribute file path
 [-m]	splitting mode:parameter. Splitting mode can be split (s) and cross validation (c) (default: c:5)
+[-a]	attribute name to perform stratified sampling (default: null)
 [-s]	seed of the random number generator (default: 0)
 ```
 
-There are two modes in `InstancesSplitter`: split (s) and cross validation (c). The output is under a directory specified by `-o` argument. If the directory does not exist, a new one will be created.
+There are two modes in `InstancesSplitter`: split (s) and cross validation (c). The output is under a directory specified by `-o` argument. If the directory does not exist, a new one will be created. Optionally, stratified sampling can be performed. For example, `-a label` will indicate the code to keep the distribution of attribute `label` in all samples.
 
 ### Split
 
-In this mode, the dataset is split into two parts; training set and validation set. The `parameter` followed by `s` will determine the portion of points in training set. For example, `-m s:0.8` means 80% of the points are in training set and 20% of the points are in validation set.
+In this mode, the dataset is split into two parts; training set and validation set. The `parameter` followed by `s` will determine the portion of points in training set. For example, `-m s:0.8` means 80% of the points are in training set and 20% of the points are in validation set, `-m s:0.7:0.15:0.15` means 70% of the points are in the training set, 15% of the points are in the validation set and 15% of the points are in the test set.
 
 ### Cross validation
 
