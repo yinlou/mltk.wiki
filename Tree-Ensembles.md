@@ -153,4 +153,18 @@ BRT brt = learner.buildBinaryClassifier(trainSet, validSet, 1000);
 Currently for multi-class LogitBoost we only support mis-classification rate as metric.
 
 ## Boosted Decision Tables
-Boosted decision tables (BDTs) use decision tables as base learner. BDT is faster in scoring and sometimes more accurate than BRT. To train a BDT, use `mltk.predictor.tree.DecisionTableLearner` as the tree learner in any boosting algorithms above that returns a `BRT` object.
+Boosted decision tables (BDTs) use decision tables as base learner. BDT is faster in scoring and sometimes more accurate than BRT. To train a BDT, use `mltk.predictor.tree.DecisionTableLearner` as the tree learner in any of the boosting algorithms above that returns a `BRT` object. The following code trains and constructs a `BDT`.
+
+```
+RobusDecisionTableLearner dtLearner = new RobusDecisionTableLearner();
+dtLearner.setConstructionMode(Mode.MULTI_PASS_RANDOM);
+dtLearner.setMaxDepth(5);
+
+LogitBoostLearner learner = new LogitBoostLearner();
+learner.setLearningRate(0.01);
+learner.setMetric(new AUC());
+learner.setTreeLearner(dtLearner);
+
+BRT brt = learner.buildClassifier(trainSet, 1000);
+BDT bdt = BDT.constructBDT(brt);
+```
