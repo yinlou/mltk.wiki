@@ -158,6 +158,7 @@ Boosted decision tables (BDTs) use decision tables as base learner. BDT is faste
 ```
 RobusDecisionTableLearner dtLearner = new RobusDecisionTableLearner();
 dtLearner.setConstructionMode(Mode.MULTI_PASS_RANDOM);
+dtLearner.setNumPasses(2);
 dtLearner.setMaxDepth(5);
 
 LogitBoostLearner learner = new LogitBoostLearner();
