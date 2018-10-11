@@ -25,7 +25,7 @@ Sometimes we need to make sure there are at least `n` points after the peak (or 
 
 ## Specifying Convergence Criteria from Command Line
 
-Most subclasses of `mltk.predictor.HoldoutValidatedLearner` should have an `-S` option that can be used to specify convergence criteria. Currently it only works on validation set. The syntax is `minNumPoints`[:`n`][:`c`]. For example, to require at least 200 points and `c = 0.8`, we can use `-S 200:0:0.8`. In addition, to require 200 points and `n = 400`, we can use `-S 200:400`. Default values for `n` and `c` are 0 and 1.0, respectively. A negative `minNumPoints` essentially turns off the convergence test. 
+Most subclasses of `mltk.predictor.HoldoutValidatedLearner` should have an `-S` option that can be used to specify convergence criteria. Currently it only works on validation set. The syntax is `minNumPoints`[:`n`][:`c`]. For example, to require at least 200 points and `c = 0.8`, we can use `-S 200:0:0.8`. In addition, to require 200 points and `n = 400`, we can use `-S 200:400`. Default values for `n` and `c` are 0 and 1.0, respectively. A negative `minNumPoints` will turn off the convergence test. 
 
 ## Specifying Convergence Criteria in Java Code
 
