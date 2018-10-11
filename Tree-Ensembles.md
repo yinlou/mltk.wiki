@@ -13,6 +13,8 @@ MLTK supports the following boosting algorithms:
 
 The output for all learners under `mltk.predictor.tree.ensemble.brt` will produce a `BRT` object (boosted regression tree). The default tree learner for most boosted tree ensemble learners is `mltk.predictor.tree.RegressionTreeLearner`. For `LogitBoostLearner`, robust tree learner is required. The base learner is independent of the boosting framework and therefore it is flexible to configure different boosting algorithms.
 
+When using validation set to select the best model, one can specify convergence criteria to terminate the algorithm early once it converges. See [this page](https://github.com/yinlou/mltk/wiki/Model-Selection-and-Evaluation#convergence-criteria) for details.
+
 ## Least-squares Regression
 
 `LSBoostLearner` only works on regression problems. The following code trains a `BRT` object using standard method.
