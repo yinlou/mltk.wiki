@@ -6,10 +6,12 @@ MLTK requires
 
 ## Installation
 
-To compile MLTK, run the following command:
+To obtain and compile MLTK, run the following command:
 
 ```
-mvn clean package
+$ git clone https://github.com/yinlou/mltk.git
+$ cd mltk
+$ mvn clean package
 ```
 
 You should see generated jar file and API docs under target/ directory.
