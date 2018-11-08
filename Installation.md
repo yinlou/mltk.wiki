@@ -1,7 +1,7 @@
 ## Requirements
 
 MLTK requires
-* JDK (>=1.7)
+* JDK (>=1.8)
 * Maven (>=3.3.9)
 
 ## Installation
