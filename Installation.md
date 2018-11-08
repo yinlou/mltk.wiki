@@ -15,3 +15,12 @@ $ mvn clean package
 ```
 
 You should see generated jar file and API docs under target/ directory.
+
+You can also obtain MLTK through Maven central repository.
+```
+<dependency>
+  <groupId>com.github.yinlou</groupId>
+  <artifactId>mltk</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
