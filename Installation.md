@@ -14,7 +14,7 @@ $ cd mltk
 $ mvn clean package
 ```
 
-You should see generated jar file and API docs under target/ directory.
+You should see generated jar file and API docs under `target` directory.
 
 You can also obtain MLTK through Maven central repository.
 ```
