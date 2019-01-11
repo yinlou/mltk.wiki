@@ -17,7 +17,7 @@ MLTK uses `mltk.predictor.evaluation.ConvergenceTester` class to keep track of t
 With `n` and `c` we can implement complex convergence rules, but there are two common cases.
 * `n = 0` and `c in [0, 1]`
 
-For example, `n = 0` and `c = 0.8`. This means there should be at least 20% of point after the best metric value. Smaller value in `c` leads to a more conservative convergence test. This setting is recommended in training boosted tree ensembles.
+For example, `n = 0` and `c = 0.8`. This means there should be at least 20% of points after the best metric value. Smaller value in `c` leads to a more conservative convergence test. This setting is recommended in training boosted tree ensembles.
 
 * `n > 0` and `c = 1.0`
 
