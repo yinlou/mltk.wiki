@@ -9,7 +9,7 @@
 To launch the discretizer, use the following command:
 
 ```
-$ java mltk.core.process.Discretizer
+$ java mltk.core.processor.Discretizer
 ```
 
 It should output a message like this:
@@ -30,7 +30,7 @@ This class has two functionalities. The first one is to learn a discretization a
 ### Learning Discretization
 
 ```
-$ java mltk.core.process.Discretizer -r <attr file> -t <training data> -m <output attribute file> -i <input dataset> -o <discretized output dataset>
+$ java mltk.core.processor.Discretizer -r <attr file> -t <training data> -m <output attribute file> -i <input dataset> -o <discretized output dataset>
 ```
 
 This command loads training data and discretizes all continuous features into 256 bins (default value). It generates a new attribute file specified by `-m` argument. It also takes an input dataset, discretizes it and saves the new discretized dataset to disk.
@@ -38,7 +38,7 @@ This command loads training data and discretizes all continuous features into 25
 ### Applying Discretization
 
 ```
-$ java mltk.core.process.Discretizer -r <attr file> -i <input dataset> -d <discretized attribute file> -o <discretized output dataset>
+$ java mltk.core.processor.Discretizer -r <attr file> -i <input dataset> -d <discretized attribute file> -o <discretized output dataset>
 ```
 
 This command loads the input dataset, applies the discretization specified by `-m` argument, and saves the new discretized dataset to disk.
