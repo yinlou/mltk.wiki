@@ -8,4 +8,4 @@
     * [[Generalized Linear Models]]
     * [[Generalized Additive Models]]
     * [[Tree Ensembles]]
-* [[Model Selection and Evaluation]]
+* [[Model Selection, Evaluation and Prediction]]
