@@ -2,6 +2,7 @@
 * [Model Selection](#model-selection)
 * [Convergence Criteria](#convergence-criteria)
 * [Model Evaluation](#model-evaluation)
+* [Model Prediction](#model-prediction)
 
 # Model Selection
 
@@ -71,3 +72,26 @@ GLM glm = learner.buildClassifier(trainSet, 100, 0.01);
 
 double error = Evaluator.evalError(glm, testSet);
 ```
+
+# Model Prediction
+## Making Predictions from Command Line
+MLTK uses `mltk.predictor.evaluation.Predictor` class. To make predictions from command line, use the following command:
+
+```
+$ java mltk.predictor.evaluation.Predictor
+```
+
+It should output a message like this:
+
+```
+Usage: mltk.predictor.evaluation.Predictor
+-d	data set path
+-m	model path
+[-r]	attribute file path
+[-p]	prediction path
+[-R]	residual path
+[-g]	task between classification (c) and regression (r) (default: r)
+[-P]	output probability (default: false)
+```
+
+When using `-P true`, it will generate probabilities instead of predicted labels. When `-R` is used, it generates residuals (for classification problems, it will be pseudo residuals). Residuals will be the input to `mltk.predictor.gam.interaction.FAST` if running with `GA2M`
