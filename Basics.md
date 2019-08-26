@@ -13,7 +13,7 @@
 
 ### Dense Input Format
 
-Typical input to MLTK is a text file containing the data matrix. An optional attribute file may also be provided to specify the target attribute. Datasets should be provided in separate white-space-delimited text files without any headers. MLTK supports continuous, nominal and binned attributes. All dense datasets should have the same number and order of columns. The structure of the attribute description is the following:
+Typical input to MLTK is a text file containing the data matrix. An optional attribute file may also be provided to specify the target attribute. Datasets should be provided in separate white-space-delimited text files without any headers. MLTK supports continuous, nominal and binned attributes. Missing values can be represented as `?` or `NaN`. Currently MLTK has limited support for missing values. All dense datasets should have the same number and order of columns. The structure of the attribute description is the following:
 
 ```
 attribute_name: type [(target)|(x)]
@@ -36,7 +36,7 @@ label: cont (target)
 ```
 0.1 1 2 0 5
 -2.3 0 255 1 2
-3.1 2 128 2 -3
+? 2 128 2 -3
 5 1 0 1 0.2
 0.1 1 37 0 0.1
 ```
